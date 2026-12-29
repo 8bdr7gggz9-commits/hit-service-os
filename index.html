@@ -138,30 +138,35 @@
 }
 
 
-/* HIT SERVICE V5.5 – manter cada título junto ao seu conteúdo */
+/* HIT SERVICE V5.6 – paginação do relatório técnico */
 @media print {
-  .field:has(> label + textarea),
-  .field:has(textarea) {
+  /* O diagnóstico começa em uma nova página para nunca separar o rótulo do texto. */
+  #reportSection .field:nth-child(2) {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+  /* Cada campo do relatório é uma unidade: título e conteúdo viajam juntos. */
+  #reportSection .field {
+    display: block !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
     -webkit-column-break-inside: avoid !important;
   }
-  .field:has(textarea) > label {
+  #reportSection .field > label {
     display: block !important;
     break-after: avoid !important;
     page-break-after: avoid !important;
   }
-  .field:has(textarea) > textarea {
+  #reportSection .field > textarea {
     display: block !important;
-    break-before: avoid !important;
-    page-break-before: avoid !important;
     width: 100% !important;
     box-sizing: border-box !important;
+    break-before: avoid !important;
+    page-break-before: avoid !important;
+    overflow: hidden !important;
   }
-  /* Evita que os campos do relatório sejam separados de seus títulos. */
-  .card .field:has(textarea) {
-    margin-bottom: 7px !important;
-  }
+  /* Evita que os títulos dos dois campos em colunas fiquem órfãos. */
+  #reportSection .grid { align-items: start !important; }
 }
 
 </style></head>
@@ -199,7 +204,7 @@
 <div class="field"><label>Fabricante</label><input></div><div class="field"><label>Modelo</label><input></div><div class="field"><label>Número de série</label><input></div><div class="field"><label>Nº de patrimônio</label><input></div><div class="field"><label>Setor / localização</label><input></div>
 </div></div></div>
 <div class="toolbar equipment-tools"><button type="button" class="btn success" onclick="addEquipment()">＋ Adicionar outro equipamento</button></div></section>
-<section class="card"><h2>5. Relatório técnico</h2><div class="grid">
+<section class="card" id="reportSection"><h2>5. Relatório técnico</h2><div class="grid">
 <div class="field full"><label>Queixa / solicitação do cliente</label><textarea placeholder="Descreva o problema relatado..."></textarea></div>
 <div class="field full"><label>Diagnóstico técnico</label><textarea placeholder="Descreva a análise e os defeitos identificados..."></textarea></div>
 <div class="field full"><label>Serviços / procedimentos executados</label><textarea placeholder="Descreva detalhadamente o serviço realizado..."></textarea></div>
