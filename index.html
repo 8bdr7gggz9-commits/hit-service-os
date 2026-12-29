@@ -21,7 +21,7 @@
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   header#printHeader {
     position: fixed !important;
-    top: -23mm !important;
+    top: 0 !important;
     left: 0 !important;
     right: 0 !important;
     width: 100% !important;
@@ -98,7 +98,7 @@
 @media print {
   header#printHeader {
     position: fixed !important;
-    top: -23mm !important;
+    top: 0 !important;
     left: 0 !important;
     right: 0 !important;
     width: 100% !important;
@@ -135,6 +135,90 @@
     margin: 0 auto !important;
   }
   .photo-stage { width: 100% !important; box-sizing: border-box !important; }
+}
+
+
+/* HIT SERVICE V5.4 – impressão estável */
+@page { size: A4; margin: 14mm 12mm 14mm; }
+@media print {
+  header#printHeader {
+    position: static !important;
+    display: flex !important;
+    width: 100% !important;
+    height: 18mm !important;
+    margin: 0 0 8mm !important;
+    padding: 0 0 3mm !important;
+    align-items: center !important;
+    background: #fff !important;
+    color: #10243a !important;
+    border-bottom: 2px solid #10243a !important;
+    box-shadow: none !important;
+    transform: none !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  header#printHeader img { width: 70px !important; height: 38px !important; object-fit: contain !important; }
+  header#printHeader h1 { font-size: 12pt !important; margin: 0 !important; }
+  header#printHeader p { color: #526273 !important; font-size: 8pt !important; margin: 2px 0 0 !important; }
+  header#printHeader::after {
+    content: "OS: " attr(data-os) !important;
+    margin-left: auto !important;
+    font-weight: 700 !important;
+    font-size: 10pt !important;
+    color: #10243a !important;
+    white-space: nowrap !important;
+  }
+  .wrap { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  .toolbar, .notice, .hint, .sighead button, .footer,
+  .photo-tools button, .photo-item button { display: none !important; }
+  .card {
+    box-shadow: none !important; border: 0 !important; border-radius: 0 !important;
+    padding: 6px 0 !important; margin: 0 0 6px !important;
+    break-inside: auto !important; page-break-inside: auto !important;
+  }
+  .card h2 { font-size: 11pt !important; margin: 0 0 6px !important; break-after: avoid !important; }
+  .grid { gap: 6px !important; }
+  label { font-size: 8pt !important; margin-bottom: 2px !important; }
+  input, select, textarea {
+    border: 0 !important; border-bottom: 1px solid #9aa9b8 !important;
+    border-radius: 0 !important; padding: 3px 1px !important; font-size: 9pt !important;
+    background: #fff !important; appearance: none !important;
+  }
+  textarea {
+    min-height: 32px !important; overflow: hidden !important; resize: none !important;
+    white-space: pre-wrap !important; overflow-wrap: anywhere !important; scrollbar-width: none !important;
+  }
+  textarea::-webkit-scrollbar { display: none !important; }
+  .equipment-tools, .equipment-remove { display: none !important; }
+  .equipment-item {
+    break-inside: avoid !important; page-break-inside: avoid !important;
+    background: #fff !important; padding: 5px !important; margin: 5px 0 !important;
+  }
+  .photo-grid { grid-template-columns: minmax(0,1fr) !important; gap: 6px !important; }
+  .photo-item {
+    width: 100% !important; max-width: none !important; border: 1px solid #cbd5df !important;
+    padding: 5px !important; break-inside: avoid !important; page-break-inside: avoid !important;
+  }
+  .photo-item img {
+    display: block !important; width: 100% !important; height: 48mm !important;
+    max-height: 48mm !important; object-fit: contain !important; background: #fff !important; margin: 0 auto !important;
+  }
+  .photo-caption { font-size: 8pt !important; }
+  .photo-print-legend { display: block !important; font-size: 8pt !important; margin-top: 3px !important; }
+  .photo-legend { display: none !important; }
+  .photo-stage { break-inside: auto !important; page-break-inside: auto !important; margin-bottom: 5px !important; }
+  .photo-stage-head { break-after: avoid !important; }
+  section.card:has(.signature-grid) {
+    break-before: avoid !important; page-break-before: avoid !important;
+    break-inside: avoid !important; page-break-inside: avoid !important;
+    padding-top: 2px !important; margin-top: 0 !important;
+  }
+  .signature-grid { gap: 8px !important; }
+  .sigbox { padding: 5px !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+  .sigbox canvas { height: 78px !important; border: 0 !important; border-bottom: 1px solid #777 !important; }
+  .sighead { margin-bottom: 2px !important; }
+  .sighead strong { font-size: 9pt !important; }
+  .print-title { display: block !important; }
 }
 
 </style></head>
@@ -229,6 +313,9 @@ function clearForm(){if(!confirm('Limpar os campos preenchidos? O rascunho salvo
 if(localStorage.getItem(DRAFT_KEY)){const banner=document.createElement('div');banner.className='notice';banner.innerHTML='<b>Rascunho encontrado:</b> há dados salvos neste aparelho. <button type="button" class="btn success small" onclick="restoreDraft(true)">Recuperar agora</button>';document.querySelector('main.wrap').insertBefore(banner,document.querySelector('main.wrap').children[1]);}
 nextNumber();
 </script>
+
+
+
 <script>
 (function () {
   function fitTextareasForPrint() {
