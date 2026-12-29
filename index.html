@@ -19,7 +19,7 @@
 
   /* Cabeçalho repetido no topo físico da página, fora da área do conteúdo. */
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  header# [printHeader] {
+  header#printHeader {
     position: fixed !important;
     top: -23mm !important;
     left: 0 !important;
@@ -36,10 +36,10 @@
     box-shadow: none !important;
     z-index: 9999 !important;
   }
-  header# [printHeader] img { width: 70px !important; height: 38px !important; }
-  header# [printHeader] h1 { font-size: 12pt !important; }
-  header# [printHeader] p { color: #526273 !important; font-size: 8pt !important; }
-  header# [printHeader]::after {
+  header#printHeader img { width: 70px !important; height: 38px !important; }
+  header#printHeader h1 { font-size: 12pt !important; }
+  header#printHeader p { color: #526273 !important; font-size: 8pt !important; }
+  header#printHeader::after {
     content: "OS: " attr(data-os);
     margin-left: auto;
     font-weight: 700;
@@ -91,6 +91,50 @@
   /* Evita títulos órfãos e quebras desnecessárias entre campos relacionados. */
   h2, .photo-stage-head, .equipment-title { break-after: avoid !important; page-break-after: avoid !important; }
   .equipment-item { padding: 5px !important; margin: 4px 0 !important; break-inside: avoid !important; }
+}
+
+
+/* HIT SERVICE V5.3 – impressão */
+@media print {
+  header#printHeader {
+    position: fixed !important;
+    top: -23mm !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+  }
+  textarea {
+    display: block !important;
+    overflow: hidden !important;
+    resize: none !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    scrollbar-width: none !important;
+    color: #172536 !important;
+    background: #fff !important;
+  }
+  textarea::-webkit-scrollbar { display: none !important; }
+  .photo-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    gap: 6px !important;
+  }
+  .photo-item {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 5px !important;
+    box-sizing: border-box !important;
+  }
+  .photo-item img {
+    display: block !important;
+    width: 100% !important;
+    height: 65mm !important;
+    max-height: 65mm !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+  }
+  .photo-stage { width: 100% !important; box-sizing: border-box !important; }
 }
 
 </style></head>
@@ -184,4 +228,20 @@ function clearSig(id){const c=$(id);c.getContext('2d').clearRect(0,0,c.width,c.h
 function clearForm(){if(!confirm('Limpar os campos preenchidos? O rascunho salvo também será apagado. A numeração já reservada não será reutilizada.'))return;$('osForm').reset();$('date').value=new Date().toISOString().slice(0,10);$('technician').value='WM';$('techName').value='Júnior';while(document.querySelectorAll('.equipment-item').length>1)document.querySelector('.equipment-item:last-child').remove();renumberEquipment();clearSig('clientSig');clearSig('techSig');photos=[];renderPhotos();localStorage.removeItem(DRAFT_KEY);nextNumber();updatePdfName();}
 if(localStorage.getItem(DRAFT_KEY)){const banner=document.createElement('div');banner.className='notice';banner.innerHTML='<b>Rascunho encontrado:</b> há dados salvos neste aparelho. <button type="button" class="btn success small" onclick="restoreDraft(true)">Recuperar agora</button>';document.querySelector('main.wrap').insertBefore(banner,document.querySelector('main.wrap').children[1]);}
 nextNumber();
-</script></body></html>
+</script>
+<script>
+(function () {
+  function fitTextareasForPrint() {
+    document.querySelectorAll('textarea').forEach(function (el) {
+      el.style.height = 'auto';
+      el.style.height = Math.max(el.scrollHeight, 32) + 'px';
+    });
+  }
+  window.addEventListener('beforeprint', fitTextareasForPrint);
+  window.addEventListener('afterprint', function () {
+    document.querySelectorAll('textarea').forEach(function (el) { el.style.height = ''; });
+  });
+})();
+</script>
+
+</body></html>
